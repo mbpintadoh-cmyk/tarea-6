@@ -56,4 +56,3 @@ def guardar_posts(posts):
     except (TypeError, AttributeError, ValueError):
         print("No se pudieron guardar los posts")
         return False
-
