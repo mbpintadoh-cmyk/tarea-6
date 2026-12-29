@@ -26,8 +26,8 @@ def crear_post(blog):
     nombre = input("Nombre del autor: ")
     bio = input("Biografía: ")
     especialidad = input("Especialidad: ")
-    redes_sociales = input("Redes sociales: ").split(",")
-    tags = input("Etiquetas separadas por comas: ").split(",")
+    redes_sociales = input("Redes sociales (separado por comas): ").split(",")
+    tags = input("Etiquetas: (separadas por comas) ").split(",")
     estado = input("Estado (borrador, publicado, archivado): ").lower().strip()
 
     autor = Autor(nombre, bio, especialidad, redes_sociales)
