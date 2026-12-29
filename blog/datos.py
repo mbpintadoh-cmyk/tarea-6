@@ -38,6 +38,9 @@ def cargar_posts():
     except FileNotFoundError:
         print("El archivo no existe")
 
+    except json.JSONDecodeError:
+        print("El archivo está vacío o contiene JSON inválido")
+
     return posts
 
 
