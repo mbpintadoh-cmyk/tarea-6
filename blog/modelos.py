@@ -50,14 +50,17 @@ class Blog:
                 continue
 
         return resultados
-
+    
     def filtrar_posts_por_tag(self, tag):
         resultados = []
         for post in self.posts:
             try:
+                if not isinstance(post.tags, list):
+                        continue
                 for busqueda in post.tags:
                     if tag.lower() == busqueda.strip().lower():
-                     resultados.append(post)
+                        resultados.append(post)
+                        break
             except (AttributeError, TypeError):
                 continue
         return resultados
@@ -66,42 +69,18 @@ class Blog:
         self.posts.append(post)
 
     def validar_post(self, post):
-        if not isinstance(post, Post):
-            return "El post no es un Post"
+        from blog.validaciones import validar_post
+        return validar_post(post)
 
-        if not isinstance(post.autor, Autor):
-            return "El autor no es valido"
-
-        if not isinstance(post.id, int):
-            return "El ID no es válido"
-
-        if not isinstance(post.tags, list):
-            return "Los tags no son una lista"
-
-        try:
-            if not post.titulo.strip():
-                return "El título está vacío"
-
-            if not post.contenido.strip():
-                return "El contenido está vacío"
-
-            if not post.autor.nombre.strip():
-                return "El nombre del autor está vacío"
-
-            if not post.tags:
-                return "Faltan etiquetas"
-
-            for tag in post.tags:
-                if not tag.strip():
-                    return "Hay una etiqueta vacía"
-
-        except (TypeError, AttributeError):
-            return "Datos incorrectos"
-
-        if post.estado not in ("borrador", "publicado", "archivado"):
-            return "Estado no permitido"
-
-        return "válido"
-
+    def validar_posts(self):
+        resultados = []
+        for post in self.posts:
+            mensaje = self.validar_post(post)
+            if isinstance(post, Post):
+                resultados.append(f"Post {post.id}: {mensaje}")
+            else:
+                resultados.append(mensaje)
+        return resultados
+    
     def obtener_posts(self):
         return self.posts
